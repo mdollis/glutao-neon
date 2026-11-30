@@ -6,7 +6,7 @@
 **Palavras-chave:** `arcade,labirinto,retro,fliperama,pixel,perseguição,ação,neon,casual,dois jogadores,controle`
 **Categoria:** Jogos (subcategorias: Ação e Casual)
 **Copyright:** 2026 Marcos Dollis
-**URLs (ainda NÃO publicadas):** suporte `https://mdollis.github.io/glutao-neon/suporte.html` · privacidade `https://mdollis.github.io/glutao-neon/privacidade.html`
+**URLs (no ar):** suporte `https://mdollis.github.io/glutao-neon/suporte.html` · privacidade `https://mdollis.github.io/glutao-neon/privacidade.html`
 
 ## Descrição
 Entre no labirinto, coma todas as pastilhas e não se deixe pegar.
