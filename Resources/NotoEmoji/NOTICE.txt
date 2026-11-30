@@ -1,0 +1,8 @@
+Glutão Neon
+
+Emojis: Noto Emoji, Copyright 2013 Google LLC.
+https://github.com/googlefonts/noto-emoji (v2026-09-24-unicode18_0, 2D/png/512). Images scaled at run time.
+The project's LICENSE file is the SIL Open Font License 1.1, reproduced below.
+Its README and 2D/svg/LICENSE place image resources under the Apache License 2.0:
+https://www.apache.org/licenses/LICENSE-2.0
+

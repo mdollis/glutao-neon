@@ -9,7 +9,10 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 swiftc -O -swift-version 5 -target arm64-apple-macos14.0 \
   Sources/*.swift -o "$APP/Contents/MacOS/GlutaoNeon"
 
-[[ -f build/AppIcon.icns ]] && cp build/AppIcon.icns "$APP/Contents/Resources/"
+cp Icon/AppIcon.icns "$APP/Contents/Resources/"
+cp -R Resources/NotoEmoji "$APP/Contents/Resources/"
+# Créditos e licença, mostrados em "Sobre o Glutão Neon"
+textutil -cat rtf -format txt -inputencoding UTF-8 Resources/NotoEmoji/NOTICE.txt Resources/NotoEmoji/LICENSE.txt -output "$APP/Contents/Resources/Credits.rtf"
 
 cat > "$APP/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -18,7 +21,7 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
   <key>CFBundleName</key><string>Glutão Neon</string>
   <key>CFBundleDisplayName</key><string>Glutão Neon</string>
   <key>CFBundleExecutable</key><string>GlutaoNeon</string>
-  <key>CFBundleIdentifier</key><string>local.glutao-neon</string>
+  <key>CFBundleIdentifier</key><string>local.glutao-neon.appstore</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>1.0</string>
   <key>CFBundleVersion</key><string>1</string>
@@ -30,5 +33,5 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 </dict></plist>
 PLIST
 
-codesign --force --sign - "$APP" >/dev/null 2>&1
+codesign --force --sign - --entitlements GlutaoNeon.entitlements "$APP"
 echo "OK: $APP"

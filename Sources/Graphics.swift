@@ -1,7 +1,7 @@
 import SpriteKit
 import CoreGraphics
 
-// MARK: - Texturas geradas em tempo de execução (tudo procedural, sem arquivos de arte)
+// MARK: - Texturas geradas em tempo de execução (tudo procedural, exceto os emojis Noto)
 
 enum Tex {
     static func make(_ size: CGFloat, _ draw: (CGContext, CGFloat) -> Void) -> SKTexture {
@@ -102,21 +102,22 @@ enum MazeArt {
 
 enum VisualStyle: String { case neon, retro, emoji }
 
-/// Emojis do sistema (Apple Color Emoji) renderizados em textura — nítidos em Retina e cacheados.
+/// Emojis do Noto Emoji (Google, licença aberta), embutidos no app — não usa a arte da Apple.
 enum Emoji {
     private static var cache: [String: SKTexture] = [:]
     static func texture(_ e: String) -> SKTexture {
         if let t = cache[e] { return t }
-        let side: CGFloat = 128
-        let img = NSImage(size: NSSize(width: side, height: side), flipped: false) { r in
-            let font = NSFont(name: "Apple Color Emoji", size: side * 0.8) ?? NSFont.systemFont(ofSize: side * 0.8)
-            let str = NSAttributedString(string: e, attributes: [.font: font])
-            let sz = str.size()
-            str.draw(at: NSPoint(x: (r.width - sz.width) / 2, y: (r.height - sz.height) / 2))
-            return true
+        let name = "emoji_u" + String(e.unicodeScalars.first!.value, radix: 16)
+        guard let url = Bundle.main.url(forResource: name, withExtension: "png", subdirectory: "NotoEmoji"),
+              let img = NSImage(contentsOf: url),
+              let cg = img.cgImage(forProposedRect: nil, context: nil, hints: nil) else {
+            fatalError("Imagem ausente no app: NotoEmoji/\(name).png")
         }
-        var rect = NSRect(x: 0, y: 0, width: side, height: side)
-        let t = SKTexture(cgImage: img.cgImage(forProposedRect: &rect, context: nil, hints: nil)!)
+        // margem de ~4% por lado, para ocupar o mesmo espaço de antes
+        let t = Tex.make(128) { c, n in
+            c.interpolationQuality = .high
+            c.draw(cg, in: CGRect(x: 0, y: 0, width: n, height: n).insetBy(dx: n * 0.04, dy: n * 0.04))
+        }
         cache[e] = t
         return t
     }

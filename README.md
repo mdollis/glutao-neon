@@ -54,5 +54,8 @@ No controle, a barra de luz muda de cor conforme o jogo (verde normal, azul com 
 ## Visual
 SpriteKit sobre Metal, com 120 fps (ProMotion), bloom em tela cheia (CIBloom), labirinto em tubos de neon (união de CGPath), fundo em shader animado e partículas. Áudio sintetizado em tempo real (AVAudioEngine).
 
+## Créditos
+Emojis: [Noto Emoji](https://github.com/googlefonts/noto-emoji), Google LLC, licença aberta (OFL 1.1 / Apache 2.0; textos em `Resources/NotoEmoji`).
+
 ## Autoteste
 `"build/Glutao Neon.app/Contents/MacOS/GlutaoNeon" --selftest 6` faz um robô jogar sem janela e mostra no log as mudanças de estado: rodadas, mortes e fim de jogo.
