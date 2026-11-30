@@ -356,7 +356,7 @@ final class GameScene: SKScene {
         t.position = CGPoint(x: 0, y: 160)
         t.run(.repeatForever(.sequence([.scale(to: 1.04, duration: 0.9), .scale(to: 1.0, duration: 0.9)])))
         titleNode.addChild(t)
-        let s = label("um labirinto de perseguição · regras clássicas do Atari 2600", size: 15,
+        let s = label("um labirinto de perseguição em neon · 8 variações de jogo", size: 15,
                       color: NSColor(white: 0.8, alpha: 1), bold: false)
         s.position = CGPoint(x: 0, y: 108)
         titleNode.addChild(s)
@@ -401,7 +401,7 @@ final class GameScene: SKScene {
         titleOptions.text = "JOGO  ◀ \(game) ▶\(kids)\n"
             + "Jogador \(spd) · Sentinelas: \(tier)\n"
             + "\(twoPlayers ? "2 JOGADORES" : "1 JOGADOR")   ·   DIFICULDADE \(difficultyB ? "B (fácil)" : "A (difícil)")\n"
-            + "IA \(aiMode == .arcade ? "FLIPERAMA (personalidades)" : "ATARI 2600")   ·   VISUAL \(style == .neon ? "NEON" : style == .retro ? "RETRÔ" : "EMOJI")"
+            + "IA \(aiMode == .arcade ? "FLIPERAMA (personalidades)" : "CLÁSSICA")   ·   VISUAL \(style == .neon ? "NEON" : style == .retro ? "RETRÔ" : "EMOJI")"
     }
 
     // MARK: - Fluxo de estados
